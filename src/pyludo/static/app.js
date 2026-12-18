@@ -11,6 +11,7 @@ const statusLine = document.getElementById("status");
 const errorLine = document.getElementById("error");
 const startButton = document.getElementById("start");
 const rollButton = document.getElementById("roll");
+const shareButton = document.getElementById("share");
 const tokensGroup = document.getElementById("tokens");
 const timerText = document.getElementById("timer");
 let turnEndsAt = null;
@@ -268,6 +269,11 @@ tokensGroup.addEventListener("click", (event) => {
         send({ type: "move", token: Number(token.dataset.token) }); // data-* values are strings
     }
 });
+
+shareButton.addEventListener("click", (event) => {
+    navigator.clipboard.writeText(window.location.href);
+});
+
 
 // ---------------------------------------------------------------------------
 // On page load
