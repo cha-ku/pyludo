@@ -14,6 +14,7 @@ const rollButton = document.getElementById("roll");
 const shareButton = document.getElementById("share");
 const tokensGroup = document.getElementById("tokens");
 const timerText = document.getElementById("timer");
+const logList = document.getElementById("log");
 let turnEndsAt = null;
 
 // SVG elements must be created in the SVG namespace, or they never draw.
@@ -38,6 +39,7 @@ let socket = null;
 let mySeat = null; // from welcome. Seat 0 is falsy, so always compare with === null
 let nickname = null; // kept so a reconnect can say hello again
 let retryDelay = FIRST_RETRY_DELAY;
+let loggedRoll = null;
 
 // ---------------------------------------------------------------------------
 // Remembering. Storage can throw (some private modes), so the game must work without it.
@@ -145,6 +147,7 @@ function render(snapshot) {
     drawTokens(snapshot.game);
     const secondsLeft = snapshot.game ?. seconds_left ?? null;
     turnEndsAt = secondsLeft === null ? null : performance.now() + secondsLeft * 1000;
+    logRoll(snapshot);
 }
 
 function renderMembers(snapshot) {
@@ -299,3 +302,23 @@ function showTimeLeft() {
     timerText.textContent = `${seconds} s`;
 }
 setInterval(showTimeLeft, 250);
+
+function addLogLine(text) {
+    const item = document.createElement("li");
+    item.textContent = text;
+    logList.append(item);
+    item.scrollIntoView({block: "nearest"});
+}
+
+function logRoll(snapshot) {
+    const game = snapshot.game;
+    if (game === null || game.last_roll === null) {
+        return;
+    }
+    const roll = game.last_roll;
+    if (loggedRoll !== null && roll.seat === loggedRoll.seat && roll.die === loggedRoll.die) {
+        return;
+    }
+    addLogLine(`${nameOf(snapshot, roll.seat)} rolled ${roll.die}`);
+    loggedRoll = roll;
+}

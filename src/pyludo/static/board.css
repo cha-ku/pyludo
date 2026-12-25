@@ -91,3 +91,13 @@ main {
   color: var(--colour, #999999);
   font-size: 1.4em;
 }
+
+/* A box of fixed height: new lines make it scroll instead of making the page longer. */
+#log {
+  height: 8rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.5rem 2rem;
+  background: var(--square);
+  border: 1px solid var(--line);
+}
